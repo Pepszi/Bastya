@@ -180,6 +180,120 @@
 			"destination": "/esemenyek/fuggosegeink-tobb-mint-200-diakot-szolitott-meg-a-prevencios-szinhaz",
 			"type": 301,
 			"groupName": "Auto: slug change"
+		},
+		{
+			"source": "/hu",
+			"destination": "/",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/hu/",
+			"destination": "/",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/contact",
+			"destination": "/kapcsolat",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/rendezvenyek",
+			"destination": "/esemenyek/jovobeli",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/esemenyek",
+			"destination": "/esemenyek/jovobeli",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/galerialista",
+			"destination": "/galeria",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/beszamolok",
+			"destination": "/rolunk/beszamolok-palyazatok",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/dokumentumok/beszamolo-2010",
+			"destination": "/rolunk/beszamolok-palyazatok",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/category/dokumentumok/beszamolo",
+			"destination": "/rolunk/beszamolok-palyazatok",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/category/dokumentumok/palyazat",
+			"destination": "/rolunk/beszamolok-palyazatok",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/dokumentumok/[...path]",
+			"destination": "/rolunk/beszamolok-palyazatok",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/category/dokumentumok/[...path]",
+			"destination": "/rolunk/beszamolok-palyazatok",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/hirek/2015mar26/bemutatkozas",
+			"destination": "/rolunk/bemutatkozas",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/category/hirek/bemutatkozas",
+			"destination": "/rolunk/bemutatkozas",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/node/71",
+			"destination": "/rolunk/bemutatkozas",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/hirek",
+			"destination": "/",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/category/hirek/bastya-alapitvany",
+			"destination": "/",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/videok",
+			"destination": "/galeria",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/node/[...path]",
+			"destination": "/",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
 		}
 	],
 	"widgetAreas": []
