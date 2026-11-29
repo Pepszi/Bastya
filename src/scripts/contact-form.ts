@@ -1,4 +1,4 @@
-/** Submits the contact form through FormSubmit and shows success or error on the page. */
+/** Submits the Kapcsolat form to /api/contact (FormSubmit on the server). */
 export function initContactForm() {
 	const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
 	if (!form || form.dataset.contactReady === 'true') return;

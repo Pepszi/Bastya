@@ -14,11 +14,11 @@ Content for events is managed in EmDash CMS; the rest of the marketing pages liv
 - [Cloudflare D1](https://developers.cloudflare.com/d1/) — EmDash database
 - [Cloudflare R2](https://developers.cloudflare.com/r2/) — EmDash media and static images
 - [Wrangler](https://developers.cloudflare.com/workers/wrangler/) — local preview and deploy
+- [FormSubmit](https://formsubmit.co) — contact form delivery
 - [GitHub Actions](https://github.com/features/actions) — deploy Worker on push to `main`
 - [Tailwind CSS](https://tailwindcss.com) — styling
 - [React](https://react.dev) — interactive islands when needed
 - [Rackhost](https://www.rackhost.hu) — domain hosting
-- [FormSubmit](https://formsubmit.co) — contact form delivery
 - [YouTube](https://www.youtube.com) — video embeds
 - [Stripe](https://stripe.com) — payments
 - [Quicksand](https://fonts.google.com/specimen/Quicksand) — site font
@@ -145,3 +145,4 @@ EmDash applies pending DB migrations on the first request after deploy (`auto` m
 - Public SEO URLs (canonical, Open Graph, sitemap, robots) use `https://www.bastyaalapitvany.hu` from `astro.config.mjs` / `src/scripts/site.ts`. Keep local EmDash login on `localhost`; do not point `EMDASH_SITE_URL` at production while developing.
 - Theme colors and fonts are defined in `src/styles/global.css` (Tailwind v4 `@theme`). Do not invent off-theme colors or alternate font families.
 - The component catalog at `/dev/components` should stay out of the main navigation; update it when adding or changing UI components.
+- **Kapcsolat / FormSubmit:** the form posts to `/api/contact`, which forwards to FormSubmit for `FORM_SUBMIT_INBOX` in `src/scripts/site.ts` (Gmail). FormSubmit blocks delivery until that inbox is activated via their one-time e-mail link; submissions are held for about 30 days after that. After activation, FormSubmit may send an **invisible** endpoint token; store it with `npx wrangler secret put FORM_SUBMIT_ALIAS` (still delivers to the same mailbox).
