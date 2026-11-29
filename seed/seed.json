@@ -314,6 +314,168 @@
 			"groupName": "Legacy: Drupal"
 		},
 		{
+			"source": "/l/mikulas",
+			"destination": "/esemenyek/mikulas",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/rolunk-en",
+			"destination": "/bemutatkozas",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/hu/adatkezeles",
+			"destination": "/adatkezelesi-tajekoztato",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/hu/afsz",
+			"destination": "/afsz",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/hu/impresszum",
+			"destination": "/impresszum",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/kapcsolat-en",
+			"destination": "/kapcsolat",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/impresszum-en",
+			"destination": "/impresszum",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/l/7",
+			"destination": "/esemenyek/jovobeli",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/hu/online-fizetes",
+			"destination": "/adomanyozas",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/l/adventi-adomanyozas",
+			"destination": "/esemenyek/adventi-adomanyozas",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/l/adventi-almazas",
+			"destination": "/esemenyek/adventi-almazas",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/beszamolok-palyazatok-en",
+			"destination": "/beszamolok-palyazatok",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/rolunk/csatlakozz-hozzank",
+			"destination": "/bemutatkozas",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/csatlakozz-hozzank-en",
+			"destination": "/bemutatkozas",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/te-mit-keresel",
+			"destination": "/esemenyek/te-mit-keresel-valojaban",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/l/jon-a-mikulas",
+			"destination": "/esemenyek/jon-a-mikulas",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/hu/te-mit-keresel",
+			"destination": "/esemenyek/te-mit-keresel-valojaban",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/l/te-mit-keresel-valojaban2",
+			"destination": "/esemenyek/te-mit-keresel-valojaban2",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/l/szeretetlanc-dr-bagdy-emoke-eloadasa",
+			"destination": "/esemenyek/szeretetlanc-dr-bagdy-emoke-eloadasa",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/l/advent-vagy-aperitif-kormos-piroska-eloadasa",
+			"destination": "/esemenyek/advent-vagy-aperitif-kormos-piroska-eloadasa",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/l/anyaknapi-kezmuves-delutan-es-gyerekzenekari-koncert",
+			"destination": "/esemenyek/anyaknapi-kezmuves-delutan-es-gyerekzenekari-koncert",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/l/racsok-mogott-szabadon-bocskai-gimnazium-csendesnap2",
+			"destination": "/esemenyek/racsok-mogott-szabadon-bocskai-gimnazium-csendesnap",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/l/a-kekkereszt-egyesulet-25-eves-jubileumi-unnepsege",
+			"destination": "/esemenyek/a-kekkereszt-egyesulet-25-eves-jubileumi-unnepsege",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/hu/fakanalakat-elo-fozoversenyekre-keszul-a-bastya-alapitvany",
+			"destination": "/esemenyek/varosi-lecsofozo-verseny",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/l/itt-es-most-tarsulat-improvizacios-eloadasa-a-halasztelki-bocskai-gimnaziumban",
+			"destination": "/esemenyek/itt-es-most-tarsulat-improvizacios-eloadasa-a-halasztelki-bocskai-gimnaziumban",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/l/bolling-projekt-baroque-and-blue-kvartett-koncert-2026-06-13-17-00",
+			"destination": "/esemenyek/bolling-projekt-baroque-and-blue-kvartett-koncert-2026-06-13-17-00",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
+			"source": "/l/itt-es-most-szuleto-a-szindarab-itt-es-most-tarsulat-prevencios-improvizacioseloadasa",
+			"destination": "/esemenyek/itt-es-most-tarsulat-improvizacios-eloadasa-a-halasztelki-bocskai-gimnaziumban",
+			"type": 301,
+			"groupName": "Legacy: Drupal"
+		},
+		{
 			"source": "/node/[...path]",
 			"destination": "/",
 			"type": 301,
