@@ -44,6 +44,12 @@ export function staticUrl(path: string): string {
 	return `${STATIC_ASSET_ORIGIN}${normalized}`;
 }
 
+/** Default share image for pages without a dedicated Open Graph asset. */
+export const DEFAULT_OG_IMAGE = staticUrl('/home/hero.webp');
+export const DEFAULT_OG_IMAGE_WIDTH = 1536;
+export const DEFAULT_OG_IMAGE_HEIGHT = 1024;
+export const DEFAULT_OG_IMAGE_ALT = SITE_BRAND;
+
 export function pageTitle(title: string, branded = true): string {
 	if (!branded) return title;
 	return `${title} | ${SITE_BRAND}`;

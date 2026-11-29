@@ -31,6 +31,7 @@ const fallbackDescription = 'Ez az esemény nem található.';
 	title={event ? event.seo.title : 'Esemény'}
 	description={event ? event.seo.description ?? undefined : fallbackDescription}
 	image={event?.seo.image ?? event?.imageSrc}
+	imageAlt={event?.imageAlt}
 	canonical={event?.seo.canonical ?? undefined}
 	ogType={event ? 'article' : 'website'}
 	noindex={!event || Boolean(event.seo.noindex)}
