@@ -14,6 +14,7 @@ Content for events is managed in EmDash CMS; the rest of the marketing pages liv
 - [Cloudflare D1](https://developers.cloudflare.com/d1/) — EmDash database
 - [Cloudflare R2](https://developers.cloudflare.com/r2/) — EmDash media and static images
 - [Wrangler](https://developers.cloudflare.com/workers/wrangler/) — local preview and deploy
+- [GitHub Actions](https://github.com/features/actions) — deploy Worker on push to `main`
 - [Tailwind CSS](https://tailwindcss.com) — styling
 - [React](https://react.dev) — interactive islands when needed
 - [Rackhost](https://www.rackhost.hu) — domain hosting
@@ -119,8 +120,29 @@ Prefer `localhost` over `127.0.0.1` for EmDash passkey / magic-link login.
 | `npm install` | Install dependencies |
 | `npm run dev` | Start the Astro + EmDash dev server |
 | `npm run build` | Build the production site into `./dist/` |
+| `npm run deploy` | Deploy to Cloudflare (`npm run build` first if `dist/` is stale) |
 | `npm run preview` | Preview the production build locally |
 | `npm run astro …` | Run Astro CLI helpers (`astro check`, etc.) |
+
+### Deploy (GitHub → Cloudflare)
+
+Pushes to **`main`** run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): `npm ci`, `npm run build`, then `wrangler deploy`.
+
+Add these [repository secrets](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions) on GitHub (**Settings → Secrets and variables → Actions**):
+
+| Secret | Purpose |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | API token with **Edit Cloudflare Workers** (and **D1 Edit** if you later run `emdash migrate` in CI) |
+| `CLOUDFLARE_ACCOUNT_ID` | Your Cloudflare account ID |
+
+Create the token under [Cloudflare API tokens](https://dash.cloudflare.com/?to=/:account/api-tokens); scope it to this account and worker where possible.
+
+One-time Worker setup (not stored in the repo):
+
+- `npx wrangler secret put EMDASH_ENCRYPTION_KEY` — same value you use locally; required for encrypted plugin settings in production.
+- First deploy provisions D1 (`bastya`) and R2 (`bastya-media`) from `wrangler.jsonc` if they do not exist yet.
+
+EmDash applies pending DB migrations on the first request after deploy (`auto` mode). For apply-before-traffic pipelines, see [EmDash core migrations](https://docs.emdashcms.com/deployment/core-migrations/).
 
 ### Notes
 
