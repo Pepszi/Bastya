@@ -2,7 +2,7 @@
 
 export const SITE_URL = 'https://www.bastyaalapitvany.hu';
 
-/** Public R2 origin for site images that are not stored in EmDash. */
+/** Public R2 origin for files that are not stored in EmDash. */
 export const STATIC_ASSET_ORIGIN = 'https://pub-e55d8764c0ba4505baeda87af4ac9896.r2.dev';
 export const SITE_NAME = 'Bástya Terápiás Közösségi Alapítvány';
 export const SITE_BRAND = 'Bástya Alapítvány';

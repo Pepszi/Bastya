@@ -30,11 +30,3 @@ uploads/
 
 # jetbrains setting folder
 .idea/
-
-# EmDash export artifacts (keep local only)
-export-data.db
-export-data.db-*
-astro.config.export.mjs
-bastya.emdash
-bastya.emdash.partial.json
-bastya.emdash.parts/

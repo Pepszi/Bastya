@@ -1,4 +1,4 @@
-/** Public gallery image URLs. Regenerated from public/galeria when Astro starts. */
+/** Gallery image paths on the public R2 bucket. The gallery page prefixes these with STATIC_ASSET_ORIGIN. */
 
 export const images = [
 	"/galeria/galeria-02.webp",

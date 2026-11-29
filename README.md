@@ -32,10 +32,6 @@ Content for events is managed in EmDash CMS; the rest of the marketing pages liv
 ├── package.json
 ├── tsconfig.json
 ├── emdash-env.d.ts           # Generated EmDash content types
-├── public/                   # Static assets (images, fonts, PDFs)
-│   ├── fonts/
-│   ├── home/, global/, rolunk/, galeria/, …
-│   ├── beszamolok/, szmsz/, adomanyozas/
 ├── src/
 │   ├── components/           # Shared UI (Button, Navigation, Footer, …)
 │   │   └── blocks/           # EmDash block renderers (galleries, lightbox)
@@ -51,7 +47,7 @@ Content for events is managed in EmDash CMS; the rest of the marketing pages liv
 │   │   ├── rolunk/           # About + reports
 │   │   └── dev/components.astro  # Component catalog (not in main nav)
 │   ├── plugins/              # EmDash plugins (body-button)
-│   ├── scripts/              # Client/server helpers (forms, events, YouTube, …)
+│   ├── scripts/              # Helpers; gallery-images.ts lists the R2 gallery paths
 │   ├── worker.ts             # Workers entry (fetch + scheduled publishing)
 │   ├── styles/
 │   │   └── global.css        # Tailwind v4 @theme tokens + base styles
