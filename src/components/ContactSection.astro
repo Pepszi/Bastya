@@ -2,13 +2,13 @@
 import Button from './Button.astro';
 import { SITE_CONTACT } from '../scripts/site';
 
+const formsubmitEndpoint = `https://formsubmit.co/ajax/${encodeURIComponent(SITE_CONTACT.email)}`;
+
 interface Props {
 	heading?: 'h1' | 'h2';
 }
 
 const { heading: Heading = 'h1' } = Astro.props;
-
-const inbox = SITE_CONTACT.email;
 
 const fieldClass =
 	'mt-2 block w-full min-h-11 rounded-[6px] border border-primary bg-background px-3 text-[1rem] text-primary user-invalid:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
@@ -21,10 +21,10 @@ const fieldClass =
 		<div class="mt-10 grid grid-cols-2 items-start gap-x-16 gap-y-12 max-lg:grid-cols-1">
 			<form
 				class="flex flex-col gap-5"
-				action={`https://formsubmit.co/ajax/${inbox}`}
+				action={formsubmitEndpoint}
 				method="POST"
 				data-contact-form
-				data-contact-endpoint={`https://formsubmit.co/ajax/${inbox}`}
+				data-contact-endpoint={formsubmitEndpoint}
 				aria-busy="false"
 				onsubmit="event.preventDefault()"
 			>

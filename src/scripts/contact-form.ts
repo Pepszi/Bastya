@@ -24,7 +24,7 @@ export function initContactForm() {
 		form.setAttribute('aria-busy', 'true');
 
 		const body = new FormData(form);
-		if (subjectField) body.set('_subject', subjectField.value);
+		if (subjectField) body.set('_subject', `Kapcsolat: ${subjectField.value}`);
 		if (emailField) body.set('_replyto', emailField.value);
 
 		try {
