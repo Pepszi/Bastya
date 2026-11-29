@@ -1,14 +1,7 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
+import { images } from '../scripts/gallery-images';
 import Layout from '../layouts/Layout.astro';
-
-const galeriaDir = path.join(process.cwd(), 'public/galeria');
-const images = fs
-	.readdirSync(galeriaDir)
-	.filter((file) => /\.webp$/i.test(file))
-	.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-	.map((file) => `/galeria/${file}`);
+import { staticUrl } from '../scripts/site';
 ---
 
 <Layout
@@ -22,7 +15,7 @@ const images = fs
 				{
 					images.map((src, index) => (
 						<img
-							src={src}
+							src={staticUrl(src)}
 							alt={`Galéria kép ${index + 1}`}
 							class="h-auto w-full"
 							loading="lazy"

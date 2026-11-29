@@ -15,8 +15,12 @@ pnpm-debug.log*
 # environment variables
 .env
 .env.production
+.dev.vars
 
-# EmDash local database and uploads
+# Wrangler local state (D1, R2, cache)
+.wrangler/
+
+# Leftover Node-era EmDash files
 data.db
 data.db-*
 uploads/

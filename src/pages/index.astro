@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Button from '../components/Button.astro';
 import EventCard from '../components/EventCard.astro';
 import { loadEventCards } from '../scripts/events';
-import { SITE_NAME, SITE_TAGLINE } from '../scripts/site';
+import { SITE_NAME, SITE_TAGLINE, staticUrl } from '../scripts/site';
 
 const upcomingEvents = await loadEventCards(true);
 ---
@@ -11,7 +11,7 @@ const upcomingEvents = await loadEventCards(true);
 <Layout title={SITE_NAME} description={SITE_TAGLINE} branded={false}>
 	<section
 		class="relative flex h-[70vh] min-h-[25rem] items-end bg-cover bg-center bg-no-repeat"
-		style="background-image: url('/home/hero.webp')"
+		style={`background-image: url('${staticUrl('/home/hero.webp')}')`}
 		aria-label="Kezdőlap hero"
 	>
 		<div class="mx-auto w-full max-w-[90rem] px-6 pb-12 max-sm:pb-8">
@@ -82,7 +82,7 @@ const upcomingEvents = await loadEventCards(true);
 
 	<section
 		class="bg-cover bg-center bg-no-repeat py-20 max-md:py-14"
-		style="background-image: url('/global/bg-2.webp')"
+		style={`background-image: url('${staticUrl('/global/bg-2.webp')}')`}
 	>
 		<div class="mx-auto flex max-w-[40rem] flex-col items-center gap-6 px-6 text-center">
 			<p class="text-[1rem] font-semibold text-primary">
@@ -103,7 +103,7 @@ const upcomingEvents = await loadEventCards(true);
 
 	<section
 		class="bg-cover bg-center bg-no-repeat py-20 max-md:py-14"
-		style="background-image: url('/global/bg-1.webp')"
+		style={`background-image: url('${staticUrl('/global/bg-1.webp')}')`}
 	>
 		<div class="mx-auto grid max-w-[90rem] grid-cols-2 gap-16 px-6 max-md:grid-cols-1 max-md:gap-10">
 			<div>
@@ -154,7 +154,7 @@ const upcomingEvents = await loadEventCards(true);
 			</div>
 			<div>
 				<img
-					src="/home/1-percent.webp"
+					src={staticUrl('/home/1-percent.webp')}
 					alt="1% adófelajánlás"
 					class="h-auto w-full"
 					width="640"
@@ -173,7 +173,7 @@ const upcomingEvents = await loadEventCards(true);
 			<div class="mt-10 grid grid-cols-3 gap-10 max-lg:grid-cols-1 max-lg:gap-12">
 				<article>
 					<img
-						src="/home/csoport.png"
+						src={staticUrl('/home/csoport.png')}
 						alt="Terápiás, mentori és csoportos foglalkozások"
 						class="h-auto w-full"
 						width="640"
@@ -189,7 +189,7 @@ const upcomingEvents = await loadEventCards(true);
 				</article>
 				<article>
 					<img
-						src="/home/programok.webp"
+						src={staticUrl('/home/programok.webp')}
 						alt="Előadások és közösségi programok"
 						class="h-auto w-full"
 						width="640"
@@ -208,7 +208,7 @@ const upcomingEvents = await loadEventCards(true);
 				</article>
 				<article>
 					<img
-						src="/home/karitativ.png"
+						src={staticUrl('/home/karitativ.png')}
 						alt="Karitatív és támogató tevékenységek"
 						class="h-auto w-full"
 						width="640"
@@ -245,7 +245,7 @@ const upcomingEvents = await loadEventCards(true);
 
 	<section
 		class="bg-cover bg-center bg-no-repeat py-20 max-md:py-14"
-		style="background-image: url('/global/bg-3.webp')"
+		style={`background-image: url('${staticUrl('/global/bg-3.webp')}')`}
 	>
 		<div class="mx-auto max-w-[90rem] px-6">
 			<h2 class="text-center text-primary">

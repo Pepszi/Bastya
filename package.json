@@ -15,8 +15,9 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/node": "^11.1.14",
+    "@astrojs/cloudflare": "^14.4.9",
     "@astrojs/react": "^7.1.9",
+    "@emdash-cms/cloudflare": "^1.6.0",
     "@tailwindcss/vite": "^4.3.3",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
@@ -24,10 +25,14 @@
     "emdash": "^1.6.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "sharp": "^0.35.5",
     "tailwindcss": "^4.3.3"
   },
   "allowScripts": {
-    "esbuild": true
+    "esbuild": true,
+    "workerd": true
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "wrangler": "^4.169.1"
   }
 }

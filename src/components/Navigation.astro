@@ -1,5 +1,6 @@
 ---
 import Button from './Button.astro';
+import { staticUrl } from '../scripts/site';
 
 interface Props {
 	preview?: boolean;
@@ -26,7 +27,7 @@ const simpleLinks = [
 	>
 		<a href="/" class="shrink-0" aria-label="Kezdőlap">
 			<img
-				src="/global/logo.webp"
+				src={staticUrl('/global/logo.webp')}
 				alt="Bástya"
 				class="h-10 w-auto"
 				width="160"

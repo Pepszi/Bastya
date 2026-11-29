@@ -8,13 +8,14 @@ Content for events is managed in EmDash CMS; the rest of the marketing pages liv
 
 - [Astro](https://astro.build) — site framework
 - [TypeScript](https://www.typescriptlang.org) — typed app code
-- [Node.js](https://nodejs.org) — runtime
+- [Node.js](https://nodejs.org) — local toolchain
 - [EmDash](https://emdashcms.com) — CMS for events and media
-- [SQLite](https://www.sqlite.org) — EmDash database
+- [Cloudflare Workers](https://developers.cloudflare.com/workers/) — hosting
+- [Cloudflare D1](https://developers.cloudflare.com/d1/) — EmDash database
+- [Cloudflare R2](https://developers.cloudflare.com/r2/) — EmDash media and static images
+- [Wrangler](https://developers.cloudflare.com/workers/wrangler/) — local preview and deploy
 - [Tailwind CSS](https://tailwindcss.com) — styling
 - [React](https://react.dev) — interactive islands when needed
-- [Sharp](https://sharp.pixelplumbing.com) — image / WebP processing
-- [Cloudflare Pages](https://pages.cloudflare.com) — hosting
 - [Rackhost](https://www.rackhost.hu) — domain hosting
 - [FormSubmit](https://formsubmit.co) — contact form delivery
 - [YouTube](https://www.youtube.com) — video embeds
@@ -27,13 +28,10 @@ Content for events is managed in EmDash CMS; the rest of the marketing pages liv
 ```text
 /
 ├── astro.config.mjs          # Astro + EmDash + React + Tailwind config
+├── wrangler.jsonc            # Workers bindings (D1, R2, cron)
 ├── package.json
 ├── tsconfig.json
 ├── emdash-env.d.ts           # Generated EmDash content types
-├── data.db                   # Local EmDash SQLite DB (gitignored)
-├── uploads/                  # Local EmDash media (gitignored)
-├── scripts/
-│   └── convert-uploads-webp.mjs
 ├── public/                   # Static assets (images, fonts, PDFs)
 │   ├── fonts/
 │   ├── home/, global/, rolunk/, galeria/, …
@@ -52,9 +50,9 @@ Content for events is managed in EmDash CMS; the rest of the marketing pages liv
 │   │   ├── esemenyek/        # Upcoming / past / [slug] event pages
 │   │   ├── rolunk/           # About + reports
 │   │   └── dev/components.astro  # Component catalog (not in main nav)
-│   ├── plugins/              # EmDash plugins (body-button, webp-convert)
+│   ├── plugins/              # EmDash plugins (body-button)
 │   ├── scripts/              # Client/server helpers (forms, events, YouTube, …)
-│   ├── storage/              # Custom EmDash media storage
+│   ├── worker.ts             # Workers entry (fetch + scheduled publishing)
 │   ├── styles/
 │   │   └── global.css        # Tailwind v4 @theme tokens + base styles
 │   └── live.config.ts        # EmDash live collection loader
@@ -99,7 +97,7 @@ npm install
 EMDASH_ENCRYPTION_KEY=your-local-encryption-key
 ```
 
-Use a stable local value. Changing it later can break existing encrypted data in `data.db`.
+Use a stable local value. Changing it later can break existing encrypted plugin settings in the local D1 database.
 
 3. Start the dev server:
 
@@ -126,7 +124,7 @@ Prefer `localhost` over `127.0.0.1` for EmDash passkey / magic-link login.
 
 ### Notes
 
-- `data.db` and `uploads/` are created/used locally and are gitignored. They are needed for CMS content and media.
+- Local CMS content and media live in Wrangler's local D1 and R2 state under `.wrangler/` (gitignored). `npm run dev` does not read the old `data.db` or `uploads/` files.
 - Public SEO URLs (canonical, Open Graph, sitemap, robots) use `https://www.bastyaalapitvany.hu` from `astro.config.mjs` / `src/scripts/site.ts`. Keep local EmDash login on `localhost`; do not point `EMDASH_SITE_URL` at production while developing.
 - Theme colors and fonts are defined in `src/styles/global.css` (Tailwind v4 `@theme`). Do not invent off-theme colors or alternate font families.
 - The component catalog at `/dev/components` should stay out of the main navigation; update it when adding or changing UI components.

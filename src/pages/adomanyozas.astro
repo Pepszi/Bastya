@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { staticUrl } from '../scripts/site';
 
 const transferDetails = [
 	{ label: 'Bankszámlaszám', value: '11742180-20068152-00000000' },
@@ -18,7 +19,7 @@ const transferDetails = [
 			class="mx-auto grid max-w-[90rem] grid-cols-[1fr_2fr] items-start gap-16 px-6 max-lg:gap-10 max-md:grid-cols-1"
 		>
 			<img
-				src="/adomanyozas/adomanyozas-plakat.webp"
+				src={staticUrl('/adomanyozas/adomanyozas-plakat.webp')}
 				alt="Adományozási plakát: Nem minden fájdalom látszik. Te segíthetsz. Bástya Terápiás Közösségi Alapítvány."
 				class="h-auto w-full"
 				width="773"

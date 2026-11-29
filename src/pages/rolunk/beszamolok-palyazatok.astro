@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { staticUrl } from '../../scripts/site';
 
 const beszamolok = [
 	{
@@ -55,7 +56,7 @@ const tamogatasok = [
 >
 	<section
 		class="relative flex h-[40vh] min-h-[16rem] items-end bg-cover bg-center bg-no-repeat"
-		style="background-image: url('/home/hero.webp')"
+		style={`background-image: url('${staticUrl('/home/hero.webp')}')`}
 		aria-label="Beszámolók, pályázatok"
 	>
 		<div class="mx-auto w-full max-w-[90rem] px-6 pb-12 max-sm:pb-8">
@@ -91,7 +92,7 @@ const tamogatasok = [
 
 	<section
 		class="bg-cover bg-center bg-no-repeat py-20 max-md:py-14"
-		style="background-image: url('/global/bg-1.webp')"
+		style={`background-image: url('${staticUrl('/global/bg-1.webp')}')`}
 	>
 		<div class="mx-auto max-w-[90rem] px-6">
 			<h2 class="text-primary">Támogatási szerződések</h2>
