@@ -29,7 +29,10 @@ uploads/
 .DS_Store
 
 # jetbrains setting folder
-.idea/export-data.db
+.idea/
+
+# EmDash export artifacts (keep local only)
+export-data.db
 export-data.db-*
 astro.config.export.mjs
 bastya.emdash
