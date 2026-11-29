@@ -170,6 +170,18 @@
 	"menus": [],
 	"redirects": [
 		{
+			"source": "/rolunk/bemutatkozas",
+			"destination": "/bemutatkozas",
+			"type": 301,
+			"groupName": "Auto: slug change"
+		},
+		{
+			"source": "/rolunk/beszamolok-palyazatok",
+			"destination": "/beszamolok-palyazatok",
+			"type": 301,
+			"groupName": "Auto: slug change"
+		},
+		{
 			"source": "/esemenyek/kenyersutes-workshopp",
 			"destination": "/esemenyek/kenyersutes-workshop",
 			"type": 301,
@@ -219,55 +231,55 @@
 		},
 		{
 			"source": "/beszamolok",
-			"destination": "/rolunk/beszamolok-palyazatok",
+			"destination": "/beszamolok-palyazatok",
 			"type": 301,
 			"groupName": "Legacy: Drupal"
 		},
 		{
 			"source": "/dokumentumok/beszamolo-2010",
-			"destination": "/rolunk/beszamolok-palyazatok",
+			"destination": "/beszamolok-palyazatok",
 			"type": 301,
 			"groupName": "Legacy: Drupal"
 		},
 		{
 			"source": "/category/dokumentumok/beszamolo",
-			"destination": "/rolunk/beszamolok-palyazatok",
+			"destination": "/beszamolok-palyazatok",
 			"type": 301,
 			"groupName": "Legacy: Drupal"
 		},
 		{
 			"source": "/category/dokumentumok/palyazat",
-			"destination": "/rolunk/beszamolok-palyazatok",
+			"destination": "/beszamolok-palyazatok",
 			"type": 301,
 			"groupName": "Legacy: Drupal"
 		},
 		{
 			"source": "/dokumentumok/[...path]",
-			"destination": "/rolunk/beszamolok-palyazatok",
+			"destination": "/beszamolok-palyazatok",
 			"type": 301,
 			"groupName": "Legacy: Drupal"
 		},
 		{
 			"source": "/category/dokumentumok/[...path]",
-			"destination": "/rolunk/beszamolok-palyazatok",
+			"destination": "/beszamolok-palyazatok",
 			"type": 301,
 			"groupName": "Legacy: Drupal"
 		},
 		{
 			"source": "/hirek/2015mar26/bemutatkozas",
-			"destination": "/rolunk/bemutatkozas",
+			"destination": "/bemutatkozas",
 			"type": 301,
 			"groupName": "Legacy: Drupal"
 		},
 		{
 			"source": "/category/hirek/bemutatkozas",
-			"destination": "/rolunk/bemutatkozas",
+			"destination": "/bemutatkozas",
 			"type": 301,
 			"groupName": "Legacy: Drupal"
 		},
 		{
 			"source": "/node/71",
-			"destination": "/rolunk/bemutatkozas",
+			"destination": "/bemutatkozas",
 			"type": 301,
 			"groupName": "Legacy: Drupal"
 		},

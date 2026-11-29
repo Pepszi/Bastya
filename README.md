@@ -44,7 +44,7 @@ Content for events is managed in EmDash CMS; the rest of the marketing pages liv
 │   │   ├── galeria.astro
 │   │   ├── afsz.astro, adatkezelesi-tajekoztato.astro, impresszum.astro
 │   │   ├── esemenyek/        # Upcoming / past / [slug] event pages
-│   │   ├── rolunk/           # About + reports
+│   │   ├── bemutatkozas.astro, beszamolok-palyazatok.astro
 │   │   └── dev/components.astro  # Component catalog (not in main nav)
 │   ├── plugins/              # EmDash plugins (body-button)
 │   ├── scripts/              # Helpers; gallery-images.ts lists the R2 gallery paths
@@ -60,8 +60,8 @@ Content for events is managed in EmDash CMS; the rest of the marketing pages liv
 | Path | Page |
 | --- | --- |
 | `/` | Home |
-| `/rolunk/bemutatkozas` | About |
-| `/rolunk/beszamolok-palyazatok` | Reports & grants |
+| `/bemutatkozas` | About |
+| `/beszamolok-palyazatok` | Reports & grants |
 | `/esemenyek/jovobeli` | Upcoming events |
 | `/esemenyek/lezajlott` | Past events |
 | `/esemenyek/[slug]` | Event detail (CMS) |

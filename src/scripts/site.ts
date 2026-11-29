@@ -20,8 +20,8 @@ export const SITE_CONTACT = {
 
 export const STATIC_SITEMAP_PATHS = [
 	'/',
-	'/rolunk/bemutatkozas',
-	'/rolunk/beszamolok-palyazatok',
+	'/bemutatkozas',
+	'/beszamolok-palyazatok',
 	'/esemenyek/jovobeli',
 	'/esemenyek/lezajlott',
 	'/galeria',
