@@ -28,4 +28,8 @@
 	"triggers": {
 		"crons": ["* * * * *"],
 	},
+	"routes": [
+		{ "pattern": "www.bastyaalapitvany.hu", "custom_domain": true },
+		{ "pattern": "bastyaalapitvany.hu", "custom_domain": true },
+	],
 }
