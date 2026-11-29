@@ -176,7 +176,19 @@
 			"groupName": "Auto: slug change"
 		},
 		{
+			"source": "/rolunk/bemutatkozas/",
+			"destination": "/bemutatkozas",
+			"type": 301,
+			"groupName": "Auto: slug change"
+		},
+		{
 			"source": "/rolunk/beszamolok-palyazatok",
+			"destination": "/beszamolok-palyazatok",
+			"type": 301,
+			"groupName": "Auto: slug change"
+		},
+		{
+			"source": "/rolunk/beszamolok-palyazatok/",
 			"destination": "/beszamolok-palyazatok",
 			"type": 301,
 			"groupName": "Auto: slug change"
