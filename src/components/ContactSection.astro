@@ -1,6 +1,6 @@
 ---
 import Button from './Button.astro';
-import { SITE_CONTACT, SITE_URL } from '../scripts/site';
+import { SITE_URL } from '../scripts/site';
 
 interface Props {
 	heading?: 'h1' | 'h2';
@@ -24,7 +24,6 @@ const fieldClass =
 				data-contact-form
 				data-contact-endpoint="/api/contact"
 				aria-busy="false"
-				onsubmit="event.preventDefault()"
 			>
 				<input type="hidden" name="_subject" value="Üzenet a kapcsolat oldalról" />
 				<input type="hidden" name="_template" value="table" />
@@ -90,7 +89,13 @@ const fieldClass =
 						required
 					/>
 					<label for="contact-privacy" class="cursor-pointer text-[1rem] text-primary">
-						Elolvastam és elfogadom az&#8203;<a href="/adatkezelesi-tajekoztato" class="mx-1 underline underline-offset-2 hover:text-accent" target="_blank" rel="noopener noreferrer">Adatkezelési tájékoztatóban<span class="sr-only"> (új lapon nyílik)</span></a>&#8203;foglaltakat.
+						Elolvastam és elfogadom az&#8203;<a
+							href="/adatkezelesi-tajekoztato"
+							class="mx-1 underline underline-offset-2 hover:text-accent"
+							target="_blank"
+							rel="noopener noreferrer"
+							>Adatkezelési tájékoztatóban<span class="sr-only"> (új lapon nyílik)</span></a
+						>&#8203;foglaltakat.
 					</label>
 				</div>
 

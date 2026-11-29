@@ -10,7 +10,7 @@ export const SITE_TAGLINE =
 	'Közösségi alapítvány Szigetszentmiklóson: támogatás, remény és segítség nehéz élethelyzetekben.';
 
 /** FormSubmit delivery inbox (must be activated once via FormSubmit’s e-mail link). */
-export const FORM_SUBMIT_INBOX = 'madacsi.peter.98@gmail.com';
+export const FORM_SUBMIT_INBOX = 'info@bastyaalapitvany.hu';
 
 export const SITE_CONTACT = {
 	email: 'info@bastyaalapitvany.hu',

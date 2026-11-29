@@ -1,4 +1,5 @@
 /** Submits the Kapcsolat form to /api/contact (FormSubmit on the server). */
+
 export function initContactForm() {
 	const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
 	if (!form || form.dataset.contactReady === 'true') return;
@@ -42,12 +43,13 @@ export function initContactForm() {
 
 			form.reset();
 			showStatus(status, 'Köszönjük. Az üzenetet megkaptuk, hamarosan válaszolunk.', false);
-		} catch {
-			showStatus(
-				status,
-				'Az üzenetet nem sikerült elküldeni. Próbáld újra, vagy írj az info@bastyaalapitvany.hu címre.',
-				true,
-			);
+		} catch (error) {
+			const code = error instanceof Error ? error.message : '';
+			const message =
+				code === 'activation_required'
+					? 'A FormSubmit fiókot még aktiválni kell: nyisd meg az info@bastyaalapitvany.hu címre küldött levelet, és kattints az Activate Form linkre. Utána az űrlap működni fog.'
+					: 'Az üzenetet nem sikerült elküldeni. Próbáld újra, vagy írj az info@bastyaalapitvany.hu címre.';
+			showStatus(status, message, true);
 		} finally {
 			form.removeAttribute('aria-busy');
 			if (submit) {

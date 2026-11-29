@@ -52,8 +52,23 @@ export const POST: APIRoute = async ({ request }) => {
 		payload = { success: false, message: 'invalid upstream response' };
 	}
 
-	return new Response(JSON.stringify(payload), {
-		status: upstream.status,
+	const ok = payload.success === true || payload.success === 'true';
+	if (!ok) {
+		const upstreamMessage = typeof payload.message === 'string' ? payload.message : '';
+		const needsActivation = /activation/i.test(upstreamMessage);
+		return json(
+			{
+				success: false,
+				message: needsActivation
+					? 'activation_required'
+					: upstreamMessage || 'submit failed',
+			},
+			upstream.ok ? 422 : upstream.status || 502,
+		);
+	}
+
+	return new Response(JSON.stringify({ success: true }), {
+		status: 200,
 		headers: {
 			'Content-Type': 'application/json',
 			'Cache-Control': 'no-store',
