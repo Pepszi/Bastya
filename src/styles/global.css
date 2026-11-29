@@ -2,8 +2,7 @@
 
 @font-face {
 	font-family: "Quicksand";
-	src: url("https://pub-e55d8764c0ba4505baeda87af4ac9896.r2.dev/fonts/Quicksand-VariableFont_wght.woff2")
-		format("woff2-variations");
+	src: url("/fonts/Quicksand-VariableFont_wght.woff2") format("woff2-variations");
 	font-weight: 300 700;
 	font-style: normal;
 	font-display: swap;
