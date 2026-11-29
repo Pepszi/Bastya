@@ -20,7 +20,6 @@ Content for events is managed in EmDash CMS; the rest of the marketing pages liv
 - [Rackhost](https://www.rackhost.hu) — domain hosting
 - [FormSubmit](https://formsubmit.co) — contact form delivery
 - [YouTube](https://www.youtube.com) — video embeds
-- [CookieYes](https://www.cookieyes.com) — cookie consent
 - [Stripe](https://stripe.com) — payments
 - [Quicksand](https://fonts.google.com/specimen/Quicksand) — site font
 

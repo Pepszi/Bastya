@@ -29,4 +29,9 @@ uploads/
 .DS_Store
 
 # jetbrains setting folder
-.idea/
+.idea/export-data.db
+export-data.db-*
+astro.config.export.mjs
+bastya.emdash
+bastya.emdash.partial.json
+bastya.emdash.parts/
