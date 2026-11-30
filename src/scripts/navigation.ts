@@ -1,8 +1,7 @@
 /** Initializes header mobile menu and mobile dropdown toggles. */
 export function initNavigation() {
 	const nav = document.querySelector<HTMLElement>('[data-nav]');
-	if (!nav || nav.dataset.navReady === 'true') return;
-	nav.dataset.navReady = 'true';
+	if (!nav) return;
 
 	const toggle = nav.querySelector<HTMLButtonElement>('[data-nav-toggle]');
 	const menu = nav.querySelector<HTMLElement>('[data-nav-menu]');
@@ -38,6 +37,17 @@ export function initNavigation() {
 		});
 	};
 
+	const closeAll = () => {
+		closeDropdowns();
+		setMenuOpen(false);
+	};
+
+	// Persist keeps the open DOM across View Transitions — reset on every page load.
+	closeAll();
+
+	if (nav.dataset.navReady === 'true') return;
+	nav.dataset.navReady = 'true';
+
 	toggle?.addEventListener('click', () => {
 		const open = toggle.getAttribute('aria-expanded') !== 'true';
 		setMenuOpen(open);
@@ -69,7 +79,6 @@ export function initNavigation() {
 
 	document.addEventListener('click', (event) => {
 		if (nav.contains(event.target as Node)) return;
-		closeDropdowns();
-		setMenuOpen(false);
+		closeAll();
 	});
 }
