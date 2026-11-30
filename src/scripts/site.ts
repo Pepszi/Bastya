@@ -9,8 +9,10 @@ export const SITE_BRAND = 'Bástya Alapítvány';
 export const SITE_TAGLINE =
 	'Közösségi alapítvány Szigetszentmiklóson: támogatás, remény és segítség nehéz élethelyzetekben.';
 
-/** FormSubmit delivery inbox (must be activated once via FormSubmit’s e-mail link). */
-export const FORM_SUBMIT_INBOX = 'info@bastyaalapitvany.hu';
+/** FormSubmit token for info@bastyaalapitvany.hu; it is meant to be public in the form action. */
+export const FORM_SUBMIT_TOKEN = '80ec68a5b726cd836f524eae61458e5a';
+export const FORM_SUBMIT_ACTION = `https://formsubmit.co/${FORM_SUBMIT_TOKEN}`;
+export const FORM_SUBMIT_AJAX = `https://formsubmit.co/ajax/${FORM_SUBMIT_TOKEN}`;
 
 export const SITE_CONTACT = {
 	email: 'info@bastyaalapitvany.hu',

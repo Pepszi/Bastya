@@ -1,6 +1,6 @@
 ---
 import Button from './Button.astro';
-import { SITE_URL } from '../scripts/site';
+import { FORM_SUBMIT_ACTION, FORM_SUBMIT_AJAX, SITE_URL } from '../scripts/site';
 
 interface Props {
 	heading?: 'h1' | 'h2';
@@ -19,16 +19,17 @@ const fieldClass =
 		<div class="mt-10 grid grid-cols-2 items-start gap-x-16 gap-y-12 max-lg:grid-cols-1">
 			<form
 				class="flex flex-col gap-5"
-				action="/api/contact"
+				action={FORM_SUBMIT_ACTION}
 				method="POST"
 				data-contact-form
-				data-contact-endpoint="/api/contact"
+				data-contact-endpoint={FORM_SUBMIT_AJAX}
 				aria-busy="false"
 			>
 				<input type="hidden" name="_subject" value="Üzenet a kapcsolat oldalról" />
 				<input type="hidden" name="_template" value="table" />
 				<input type="hidden" name="_captcha" value="false" />
 				<input type="hidden" name="_url" value={`${SITE_URL}/kapcsolat`} />
+				<input type="hidden" name="_next" value={`${SITE_URL}/kapcsolat`} />
 				<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
 
 				<div>

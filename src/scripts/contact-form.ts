@@ -1,4 +1,4 @@
-/** Submits the Kapcsolat form to /api/contact (FormSubmit on the server). */
+/** Submits the Kapcsolat form to FormSubmit's AJAX endpoint and shows the result inline. */
 
 export function initContactForm() {
 	const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
@@ -45,10 +45,13 @@ export function initContactForm() {
 			showStatus(status, 'Köszönjük. Az üzenetet megkaptuk, hamarosan válaszolunk.', false);
 		} catch (error) {
 			const code = error instanceof Error ? error.message : '';
+			if (code) console.error('[contact] FormSubmit:', code);
 			const message =
-				code === 'activation_required'
+				/activation/i.test(code)
 					? 'A FormSubmit fiókot még aktiválni kell: nyisd meg az info@bastyaalapitvany.hu címre küldött levelet, és kattints az Activate Form linkre. Utána az űrlap működni fog.'
-					: 'Az üzenetet nem sikerült elküldeni. Próbáld újra, vagy írj az info@bastyaalapitvany.hu címre.';
+					: /rate limit/i.test(code)
+						? 'Túl sok kísérlet történt. Várj néhány percet, majd próbáld újra.'
+						: 'Az üzenetet nem sikerült elküldeni. Próbáld újra, vagy írj az info@bastyaalapitvany.hu címre.';
 			showStatus(status, message, true);
 		} finally {
 			form.removeAttribute('aria-busy');
