@@ -1,4 +1,4 @@
-/** Submits the Kapcsolat form to FormSubmit's AJAX endpoint and shows the result inline. */
+/** Submits the Kapcsolat form to Web3Forms and shows the result inline. */
 
 export function initContactForm() {
 	const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
@@ -10,8 +10,7 @@ export function initContactForm() {
 	const subjectField = form.querySelector<HTMLInputElement>('[data-contact-subject]');
 	const emailField = form.querySelector<HTMLInputElement>('[data-contact-email]');
 	const defaultLabel = submit?.textContent?.trim() || 'Küldés';
-	const endpoint = form.dataset.contactEndpoint;
-	if (!endpoint) return;
+	const endpoint = form.action;
 
 	form.addEventListener('submit', async (event) => {
 		event.preventDefault();
@@ -25,8 +24,9 @@ export function initContactForm() {
 		form.setAttribute('aria-busy', 'true');
 
 		const body = new FormData(form);
-		if (subjectField) body.set('_subject', `Kapcsolat: ${subjectField.value}`);
-		if (emailField) body.set('_replyto', emailField.value);
+		body.delete('redirect');
+		if (subjectField) body.set('subject', `Kapcsolat: ${subjectField.value}`);
+		if (emailField) body.set('replyto', emailField.value);
 
 		try {
 			const response = await fetch(endpoint, {
@@ -35,23 +35,21 @@ export function initContactForm() {
 				body,
 			});
 			const data = (await response.json().catch(() => null)) as {
-				success?: string | boolean;
+				success?: boolean;
 				message?: string;
 			} | null;
-			const ok = response.ok && (data?.success === true || data?.success === 'true');
-			if (!ok) throw new Error(data?.message || 'submit failed');
+			if (!response.ok || data?.success !== true) {
+				throw new Error(data?.message || `HTTP ${response.status}`);
+			}
 
 			form.reset();
 			showStatus(status, 'Köszönjük. Az üzenetet megkaptuk, hamarosan válaszolunk.', false);
 		} catch (error) {
 			const code = error instanceof Error ? error.message : '';
-			if (code) console.error('[contact] FormSubmit:', code);
-			const message =
-				/activation/i.test(code)
-					? 'A FormSubmit fiókot még aktiválni kell: nyisd meg az info@bastyaalapitvany.hu címre küldött levelet, és kattints az Activate Form linkre. Utána az űrlap működni fog.'
-					: /rate limit/i.test(code)
-						? 'Túl sok kísérlet történt. Várj néhány percet, majd próbáld újra.'
-						: 'Az üzenetet nem sikerült elküldeni. Próbáld újra, vagy írj az info@bastyaalapitvany.hu címre.';
+			if (code) console.error('[contact] Web3Forms:', code);
+			const message = /rate limit|too many/i.test(code)
+				? 'Túl sok kísérlet történt. Várj néhány percet, majd próbáld újra.'
+				: 'Az üzenetet nem sikerült elküldeni. Próbáld újra, vagy írj az info@bastyaalapitvany.hu címre.';
 			showStatus(status, message, true);
 		} finally {
 			form.removeAttribute('aria-busy');

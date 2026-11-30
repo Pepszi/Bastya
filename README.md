@@ -14,7 +14,7 @@ Content for events is managed in EmDash CMS; the rest of the marketing pages liv
 - [Cloudflare D1](https://developers.cloudflare.com/d1/) — EmDash database
 - [Cloudflare R2](https://developers.cloudflare.com/r2/) — EmDash media and static images
 - [Wrangler](https://developers.cloudflare.com/workers/wrangler/) — local preview and deploy
-- [FormSubmit](https://formsubmit.co) — contact form delivery
+- [Web3Forms](https://web3forms.com) — contact form delivery
 - [GitHub Actions](https://github.com/features/actions) — deploy Worker on push to `main`
 - [Tailwind CSS](https://tailwindcss.com) — styling
 - [React](https://react.dev) — interactive islands when needed
@@ -145,4 +145,4 @@ EmDash applies pending DB migrations on the first request after deploy (`auto` m
 - Public SEO URLs (canonical, Open Graph, sitemap, robots) use `https://www.bastyaalapitvany.hu` from `astro.config.mjs` / `src/scripts/site.ts`. Keep local EmDash login on `localhost`; do not point `EMDASH_SITE_URL` at production while developing.
 - Theme colors and fonts are defined in `src/styles/global.css` (Tailwind v4 `@theme`). Do not invent off-theme colors or alternate font families.
 - The component catalog at `/dev/components` should stay out of the main navigation; update it when adding or changing UI components.
-- **Kapcsolat / FormSubmit:** the browser posts straight to FormSubmit using the token `FORM_SUBMIT_TOKEN` in `src/scripts/site.ts` (delivers to `info@bastyaalapitvany.hu`). The token is meant to be public. The script uses the `/ajax/` endpoint so the page shows an inline success/error message instead of FormSubmit's confirmation page; without JavaScript the form falls back to a normal post that returns to `/kapcsolat` (`_next`). Captcha is disabled (`_captcha=false`). Do not proxy it through the Worker: FormSubmit rate-limits Cloudflare's shared outbound IPs. FormSubmit blocks delivery until the form is activated via their one-time e-mail link.
+- **Kapcsolat / Web3Forms:** the browser posts straight to Web3Forms using `WEB3FORMS_ACCESS_KEY` in `src/scripts/site.ts` (delivers to `info@bastyaalapitvany.hu`). The key is meant to be public. The script sends the form in the background, so the page shows an inline success/error message instead of Web3Forms' thank-you page; without JavaScript the form falls back to a normal post that returns to `/kapcsolat` (`redirect`). Spam is filtered with the `botcheck` honeypot. Do not proxy it through the Worker: the free plan rejects server-side requests.

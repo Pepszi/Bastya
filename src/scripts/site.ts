@@ -9,10 +9,9 @@ export const SITE_BRAND = 'Bástya Alapítvány';
 export const SITE_TAGLINE =
 	'Közösségi alapítvány Szigetszentmiklóson: támogatás, remény és segítség nehéz élethelyzetekben.';
 
-/** FormSubmit token for info@bastyaalapitvany.hu; it is meant to be public in the form action. */
-export const FORM_SUBMIT_TOKEN = '80ec68a5b726cd836f524eae61458e5a';
-export const FORM_SUBMIT_ACTION = `https://formsubmit.co/${FORM_SUBMIT_TOKEN}`;
-export const FORM_SUBMIT_AJAX = `https://formsubmit.co/ajax/${FORM_SUBMIT_TOKEN}`;
+/** Web3Forms key for info@bastyaalapitvany.hu; it is meant to be public in the form HTML. */
+export const WEB3FORMS_ACCESS_KEY = 'be224599-72d0-4c71-939c-5fe557c69e14';
+export const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 export const SITE_CONTACT = {
 	email: 'info@bastyaalapitvany.hu',

@@ -1,6 +1,6 @@
 ---
 import Button from './Button.astro';
-import { FORM_SUBMIT_ACTION, FORM_SUBMIT_AJAX, SITE_URL } from '../scripts/site';
+import { SITE_URL, WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from '../scripts/site';
 
 interface Props {
 	heading?: 'h1' | 'h2';
@@ -19,18 +19,16 @@ const fieldClass =
 		<div class="mt-10 grid grid-cols-2 items-start gap-x-16 gap-y-12 max-lg:grid-cols-1">
 			<form
 				class="flex flex-col gap-5"
-				action={FORM_SUBMIT_ACTION}
+				action={WEB3FORMS_ENDPOINT}
 				method="POST"
 				data-contact-form
-				data-contact-endpoint={FORM_SUBMIT_AJAX}
 				aria-busy="false"
 			>
-				<input type="hidden" name="_subject" value="Üzenet a kapcsolat oldalról" />
-				<input type="hidden" name="_template" value="table" />
-				<input type="hidden" name="_captcha" value="false" />
-				<input type="hidden" name="_url" value={`${SITE_URL}/kapcsolat`} />
-				<input type="hidden" name="_next" value={`${SITE_URL}/kapcsolat`} />
-				<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+				<input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+				<input type="hidden" name="subject" value="Üzenet a kapcsolat oldalról" />
+				<input type="hidden" name="from_name" value="Bástya Alapítvány weboldal" />
+				<input type="hidden" name="redirect" value={`${SITE_URL}/kapcsolat`} />
+				<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
 
 				<div>
 					<label for="contact-name" class="block text-[0.875rem] font-semibold text-primary">Név</label>
