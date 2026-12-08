@@ -12,6 +12,12 @@ interface Props {
 }
 
 const { href, title, dates, summary, image, imageAlt } = Astro.props;
+
+/** Drop EmDash focal points so card crops stay centered. */
+function centeredCrop(value: ImageValue): ImageValue {
+	const { focalX: _focalX, focalY: _focalY, ...rest } = value;
+	return rest;
+}
 ---
 
 <article class="h-full">
@@ -25,15 +31,15 @@ const { href, title, dates, summary, image, imageAlt } = Astro.props;
 					<img
 						src={image}
 						alt={imageAlt}
-						class="h-full w-full object-cover"
+						class="h-full w-full object-cover object-center"
 						loading="lazy"
 						decoding="async"
 					/>
 				) : (
 					<Image
-						image={image}
+						image={centeredCrop(image)}
 						alt={imageAlt}
-						class="h-full w-full object-cover"
+						class="h-full w-full object-cover object-center"
 						sizes="(min-width: 64rem) 28rem, (min-width: 48rem) 50vw, 100vw"
 					/>
 				)
