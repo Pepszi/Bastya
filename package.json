@@ -9,6 +9,7 @@
     "seed": "seed/seed.json"
   },
   "scripts": {
+    "postinstall": "node scripts/patch-media-gallery-urls.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "deploy": "astro build && wrangler deploy",
