@@ -1,10 +1,8 @@
 ---
-import { Image } from 'emdash/ui';
 import type { ImageValue } from 'emdash';
 import MediaLightbox from './MediaLightbox.astro';
 
 interface Photo {
-	image: ImageValue | string;
 	src: string;
 	alt: string;
 	caption: string;
@@ -43,22 +41,16 @@ function readPhotos(images: unknown): Photo[] {
 		const image = record.image;
 
 		if (typeof image === 'string' && image.length > 0) {
-			return [{ image, src: image, alt: caption || 'Galéria kép', caption }];
+			return [{ src: image, alt: caption || 'Galéria kép', caption }];
 		}
 
 		if (!image || typeof image !== 'object' || Array.isArray(image)) return [];
-		const media = centeredCrop(image as ImageValue);
+		const media = image as ImageValue;
 		const src = mediaUrl(media);
 		if (!src) return [];
 
-		return [{ image: media, src, alt: media.alt || caption || 'Galéria kép', caption }];
+		return [{ src, alt: media.alt || caption || 'Galéria kép', caption }];
 	});
-}
-
-/** Drop EmDash focal points so square thumbs crop from the center, not the top. */
-function centeredCrop(image: ImageValue): ImageValue {
-	const { focalX: _focalX, focalY: _focalY, ...rest } = image;
-	return rest;
 }
 
 function readGalleryItem(record: Record<string, unknown>, index: number): Photo[] {
@@ -69,28 +61,13 @@ function readGalleryItem(record: Record<string, unknown>, index: number): Photo[
 			: {};
 	const caption = typeof meta.caption === 'string' ? meta.caption.trim() : '';
 	const storageKey = typeof record.storageKey === 'string' ? record.storageKey : undefined;
-	const width = typeof record.width === 'number' ? record.width : undefined;
-	const height = typeof record.height === 'number' ? record.height : undefined;
-	const blurhash = typeof record.blurhash === 'string' ? record.blurhash : undefined;
-	const dominantColor = typeof record.dominantColor === 'string' ? record.dominantColor : undefined;
 
-	const image = centeredCrop({
-		id: mediaId,
-		alt: caption || undefined,
-		width,
-		height,
-		blurhash,
-		dominantColor,
-		meta: storageKey ? { storageKey } : undefined,
-		src: storageKey ? `/_emdash/api/media/file/${storageKey}` : `/_emdash/api/media/file/${encodeURIComponent(mediaId)}`,
-	});
-
-	const src = mediaUrl(image);
-	if (!src) return [];
+	const src = storageKey
+		? `/_emdash/api/media/file/${storageKey}`
+		: `/_emdash/api/media/file/${encodeURIComponent(mediaId)}`;
 
 	return [
 		{
-			image,
 			src,
 			alt: caption || `Galéria kép ${index + 1}`,
 			caption,
@@ -131,23 +108,14 @@ function mediaUrl(image: ImageValue): string {
 								data-caption={photo.caption}
 								aria-label={photo.caption || photo.alt}
 							>
-								<span class="block aspect-square overflow-hidden">
-									{typeof photo.image === 'string' ? (
-										<img
-											src={photo.image}
-											alt=""
-											class="h-full w-full object-cover object-center"
-											loading="lazy"
-											decoding="async"
-										/>
-									) : (
-										<Image
-											image={photo.image}
-											alt=""
-											class="h-full w-full object-cover object-center"
-											sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 50vw, 100vw"
-										/>
-									)}
+								<span class="relative block aspect-square overflow-hidden">
+									<img
+										src={photo.src}
+										alt=""
+										class="absolute inset-0 h-full w-full object-cover object-center"
+										loading="lazy"
+										decoding="async"
+									/>
 								</span>
 							</button>
 							{photo.caption && (

@@ -1,5 +1,4 @@
 ---
-import { Image } from 'emdash/ui';
 import type { ImageValue } from 'emdash';
 
 interface Props {
@@ -13,11 +12,20 @@ interface Props {
 
 const { href, title, dates, summary, image, imageAlt } = Astro.props;
 
-/** Drop EmDash focal points so card crops stay centered. */
-function centeredCrop(value: ImageValue): ImageValue {
-	const { focalX: _focalX, focalY: _focalY, ...rest } = value;
-	return rest;
+function mediaSrc(value: ImageValue | string): string {
+	if (typeof value === 'string') return value;
+	if (typeof value.src === 'string' && value.src) return value.src;
+	const storageKey = value.meta?.storageKey;
+	if (typeof storageKey === 'string' && storageKey) {
+		return `/_emdash/api/media/file/${storageKey}`;
+	}
+	if (typeof value.id === 'string' && value.id) {
+		return `/_emdash/api/media/file/${encodeURIComponent(value.id)}`;
+	}
+	return '';
 }
+
+const imageSrc = mediaSrc(image);
 ---
 
 <article class="h-full">
@@ -25,22 +33,15 @@ function centeredCrop(value: ImageValue): ImageValue {
 		href={href}
 		class="group flex h-full flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
 	>
-		<div class="aspect-[4/3] overflow-hidden">
+		<div class="relative aspect-[4/3] overflow-hidden">
 			{
-				typeof image === 'string' ? (
+				imageSrc && (
 					<img
-						src={image}
+						src={imageSrc}
 						alt={imageAlt}
-						class="h-full w-full object-cover object-center"
+						class="absolute inset-0 h-full w-full object-cover object-center"
 						loading="lazy"
 						decoding="async"
-					/>
-				) : (
-					<Image
-						image={centeredCrop(image)}
-						alt={imageAlt}
-						class="h-full w-full object-cover object-center"
-						sizes="(min-width: 64rem) 28rem, (min-width: 48rem) 50vw, 100vw"
 					/>
 				)
 			}
