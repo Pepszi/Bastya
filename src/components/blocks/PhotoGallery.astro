@@ -11,24 +11,34 @@ interface Photo {
 }
 
 interface Props {
-	value: {
-		_type: 'photo_gallery';
-		_version: number;
-		_key: string;
+	/** Multi-image field value, or legacy photo_gallery block `images` rows. */
+	images?: unknown;
+	/** Legacy EmDash block payload (catalog / retired blocks). */
+	value?: {
+		_type?: 'photo_gallery';
+		_version?: number;
+		_key?: string;
 		images?: unknown;
 	};
-	index: number;
-	blockKey: string;
+	index?: number;
+	blockKey?: string;
 }
 
-const photos = readPhotos(Astro.props.value.images);
+const photos = readPhotos(Astro.props.images ?? Astro.props.value?.images);
 
 function readPhotos(images: unknown): Photo[] {
 	if (!Array.isArray(images)) return [];
 
-	return images.flatMap((row) => {
+	return images.flatMap((row, index) => {
 		if (!row || typeof row !== 'object') return [];
-		const record = row as { image?: unknown; caption?: unknown };
+		const record = row as Record<string, unknown>;
+
+		// New media-gallery field items: { mediaId, storageKey, meta.caption, ... }
+		if (typeof record.mediaId === 'string' && record.mediaId.length > 0) {
+			return readGalleryItem(record, index);
+		}
+
+		// Legacy repeater rows: { image, caption }
 		const caption = typeof record.caption === 'string' ? record.caption.trim() : '';
 		const image = record.image;
 
@@ -43,6 +53,43 @@ function readPhotos(images: unknown): Photo[] {
 
 		return [{ image: media, src, alt: media.alt || caption || 'Galéria kép', caption }];
 	});
+}
+
+function readGalleryItem(record: Record<string, unknown>, index: number): Photo[] {
+	const mediaId = record.mediaId as string;
+	const meta =
+		record.meta && typeof record.meta === 'object' && !Array.isArray(record.meta)
+			? (record.meta as Record<string, unknown>)
+			: {};
+	const caption = typeof meta.caption === 'string' ? meta.caption.trim() : '';
+	const storageKey = typeof record.storageKey === 'string' ? record.storageKey : undefined;
+	const width = typeof record.width === 'number' ? record.width : undefined;
+	const height = typeof record.height === 'number' ? record.height : undefined;
+	const blurhash = typeof record.blurhash === 'string' ? record.blurhash : undefined;
+	const dominantColor = typeof record.dominantColor === 'string' ? record.dominantColor : undefined;
+
+	const image: ImageValue = {
+		id: mediaId,
+		alt: caption || undefined,
+		width,
+		height,
+		blurhash,
+		dominantColor,
+		meta: storageKey ? { storageKey } : undefined,
+		src: storageKey ? `/_emdash/api/media/file/${storageKey}` : `/_emdash/api/media/file/${encodeURIComponent(mediaId)}`,
+	};
+
+	const src = mediaUrl(image);
+	if (!src) return [];
+
+	return [
+		{
+			image,
+			src,
+			alt: caption || `Galéria kép ${index + 1}`,
+			caption,
+		},
+	];
 }
 
 function mediaUrl(image: ImageValue): string {

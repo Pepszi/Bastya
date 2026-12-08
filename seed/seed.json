@@ -87,6 +87,44 @@
 	],
 	"collections": [
 		{
+			"slug": "gallery_images",
+			"label": "Galéria képek",
+			"labelSingular": "Galéria kép",
+			"description": "A /galeria oldalon megjelenő képek. A sorrendet a Sorrend mező határozza meg (kisebb szám előrébb).",
+			"icon": "images",
+			"admin": {
+				"listColumns": [
+					"sort_order"
+				]
+			},
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"titleField": "title",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Cím",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "image",
+					"label": "Kép",
+					"type": "image",
+					"required": true
+				},
+				{
+					"slug": "sort_order",
+					"label": "Sorrend",
+					"type": "integer",
+					"required": true,
+					"indexed": true
+				}
+			]
+		},
+		{
 			"slug": "events",
 			"label": "Események",
 			"labelSingular": "Esemény",
@@ -149,15 +187,36 @@
 					"indexed": true
 				},
 				{
+					"slug": "photo_gallery",
+					"label": "Fotógaléria",
+					"type": "json",
+					"widget": "media-gallery:gallery",
+					"options": {
+						"maxItems": 100,
+						"minItems": 0,
+						"allowedMimeTypes": [
+							"image/jpeg",
+							"image/png",
+							"image/webp",
+							"image/avif",
+							"image/gif"
+						],
+						"perItemFields": [
+							"caption"
+						]
+					}
+				},
+				{
 					"slug": "sections",
 					"label": "Blokkok",
 					"type": "blocks",
 					"validation": {
 						"allowedTypes": [
-							"photo_gallery",
 							"youtube_gallery"
 						],
-						"retiredTypes": [],
+						"retiredTypes": [
+							"photo_gallery"
+						],
 						"minItems": 0,
 						"maxItems": 20
 					}

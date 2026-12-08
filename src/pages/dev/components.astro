@@ -107,19 +107,12 @@ const catalog = [
 					<code class="text-[0.75rem] text-secondary">src/components/blocks/PhotoGallery.astro</code>
 				</div>
 				<PhotoGallery
-					value={{
-						_type: 'photo_gallery',
-						_version: 1,
-						_key: 'catalog-photos',
-						images: [
-							{ image: staticUrl('/galeria/galeria-02.webp'), caption: 'Belső tér' },
-							{ image: staticUrl('/galeria/galeria-08.webp'), caption: 'Udvar' },
-							{ image: staticUrl('/galeria/galeria-16.webp') },
-							{ image: staticUrl('/galeria/galeria-17.webp') },
-						],
-					}}
-					index={0}
-					blockKey="catalog-photos"
+					images={[
+						{ image: staticUrl('/galeria/galeria-02.webp'), caption: 'Belső tér' },
+						{ image: staticUrl('/galeria/galeria-08.webp'), caption: 'Udvar' },
+						{ image: staticUrl('/galeria/galeria-16.webp') },
+						{ image: staticUrl('/galeria/galeria-17.webp') },
+					]}
 				/>
 			</section>
 

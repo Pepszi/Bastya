@@ -35,7 +35,23 @@ export interface Event {
   body?: PortableTextBlock[];
   start_date: string;
   end_date: string;
+  photo_gallery?: unknown;
   sections?: EventSectionsBlock[];
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface GalleryImage {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  image: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  sort_order: number;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -47,5 +63,6 @@ export interface Event {
 declare module "emdash" {
   interface EmDashCollections {
     events: Event;
+    gallery_images: GalleryImage;
   }
 }

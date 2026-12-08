@@ -26,6 +26,7 @@ export interface EventSeoModel {
 
 export interface EventDetailModel extends EventCardModel {
 	body: unknown;
+	photoGallery: unknown;
 	sections: unknown;
 	upcoming: boolean;
 	seo: EventSeoModel;
@@ -69,6 +70,7 @@ function readEvent(id: string, data: object): Omit<EventDetailModel, 'upcoming' 
 		imageAlt: imageValue.alt || record.title,
 		imageSrc: resolveMediaSrc(imageValue),
 		body: record.body,
+		photoGallery: record.photo_gallery,
 		sections: record.sections,
 	};
 }
