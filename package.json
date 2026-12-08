@@ -12,7 +12,6 @@
     "dev": "astro dev",
     "build": "astro build",
     "deploy": "astro build && wrangler deploy",
-    "deploy:preview": "wrangler preview",
     "preview": "astro preview",
     "astro": "astro"
   },

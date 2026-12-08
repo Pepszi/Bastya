@@ -116,20 +116,13 @@ Prefer `localhost` over `127.0.0.1` for EmDash passkey / magic-link login.
 | `npm install` | Install dependencies |
 | `npm run dev` | Start the Astro + EmDash dev server |
 | `npm run build` | Build the production site into `./dist/` |
-| `npm run deploy` | Deploy **production** to Cloudflare (`npm run build` first if `dist/` is stale) |
-| `npm run deploy:preview` | Deploy an isolated Cloudflare **Preview** for the current git branch |
+| `npm run deploy` | Deploy to Cloudflare (`npm run build` first if `dist/` is stale) |
 | `npm run preview` | Preview the production build locally |
 | `npm run astro …` | Run Astro CLI helpers (`astro check`, etc.) |
 
 ### Deploy (GitHub → Cloudflare)
 
-**Production** — pushes to **`main`** run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): `npm ci`, `npm run build`, then `wrangler deploy`. That updates the live Worker on `bastyaalapitvany.hu`.
-
-**Branch / PR Previews** — open or update a pull request and [`.github/workflows/preview.yml`](.github/workflows/preview.yml) runs `wrangler preview` against isolated resources (`bastya-preview` D1, `bastya-media-preview` R2). It comments the Preview URL on the PR and deletes the Preview when the PR closes. Locally, after `npm run build`:
-
-```sh
-npm run deploy:preview
-```
+Pushes to **`main`** run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): `npm ci`, `npm run build`, then `wrangler deploy`.
 
 Do **not** run `npm run deploy` from a feature branch — that overwrites production.
 
@@ -145,10 +138,9 @@ Create the token under [Cloudflare API tokens](https://dash.cloudflare.com/?to=/
 One-time Worker setup (not stored in the repo):
 
 - `npx wrangler secret put EMDASH_ENCRYPTION_KEY` — same value you use locally; required for encrypted plugin settings in production.
-- `npx wrangler preview base-config secret put EMDASH_ENCRYPTION_KEY` — same key for new Previews (Base config is copied into each Preview at creation).
-- Production D1 (`bastya`) and R2 (`bastya-media`) come from the top-level `wrangler.jsonc` bindings. Preview uses separate `bastya-preview` / `bastya-media-preview` resources so CMS data and media stay isolated.
+- First deploy provisions D1 (`bastya`) and R2 (`bastya-media`) from `wrangler.jsonc` if they do not exist yet.
 
-EmDash applies pending DB migrations on the first request after deploy (`auto` mode). For apply-before-traffic pipelines, see [EmDash core migrations](https://docs.emdashcms.com/deployment/core-migrations/). Preview CMS starts empty until you seed or edit content there.
+EmDash applies pending DB migrations on the first request after deploy (`auto` mode). For apply-before-traffic pipelines, see [EmDash core migrations](https://docs.emdashcms.com/deployment/core-migrations/).
 
 ### Notes
 
