@@ -2,7 +2,7 @@
 
 Website for **Bástya Terápiás Közösségi Alapítvány** ([bastyaalapitvany.hu](https://www.bastyaalapitvany.hu)): a Hungarian community foundation supporting people through difficult life situations, addiction, and related challenges. The site covers the foundation’s mission, events, gallery, donation info, contact, and legal pages. Hungarian is the site language throughout.
 
-Content for events is managed in EmDash CMS; the rest of the marketing pages live as Astro routes in this repo.
+Content for events and the photo gallery is managed in EmDash CMS; the rest of the marketing pages live as Astro routes in this repo.
 
 ## Tech stack
 
@@ -10,6 +10,7 @@ Content for events is managed in EmDash CMS; the rest of the marketing pages liv
 - [TypeScript](https://www.typescriptlang.org) — typed app code
 - [Node.js](https://nodejs.org) — local toolchain
 - [EmDash](https://emdashcms.com) — CMS for events and media
+- [emdash-plugin-media-gallery](https://www.npmjs.com/package/emdash-plugin-media-gallery) — multi-image Fotógaléria field in EmDash
 - [Cloudflare Workers](https://developers.cloudflare.com/workers/) — hosting
 - [Cloudflare D1](https://developers.cloudflare.com/d1/) — EmDash database
 - [Cloudflare R2](https://developers.cloudflare.com/r2/) — EmDash media and static images
@@ -47,7 +48,7 @@ Content for events is managed in EmDash CMS; the rest of the marketing pages liv
 │   │   ├── bemutatkozas.astro, beszamolok-palyazatok.astro
 │   │   └── dev/components.astro  # Component catalog (not in main nav)
 │   ├── plugins/              # EmDash plugins (body-button)
-│   ├── scripts/              # Helpers; gallery-images.ts lists the R2 gallery paths
+│   ├── scripts/              # Helpers (events, gallery loader, site metadata, …)
 │   ├── worker.ts             # Workers entry (fetch + scheduled publishing)
 │   ├── styles/
 │   │   └── global.css        # Tailwind v4 @theme tokens + base styles
@@ -65,7 +66,7 @@ Content for events is managed in EmDash CMS; the rest of the marketing pages liv
 | `/esemenyek/jovobeli` | Upcoming events |
 | `/esemenyek/lezajlott` | Past events |
 | `/esemenyek/[slug]` | Event detail (CMS) |
-| `/galeria` | Photo gallery |
+| `/galeria` | Photo gallery (CMS: `gallery_images`) |
 | `/kapcsolat` | Contact |
 | `/adomanyozas` | Donations |
 | `/afsz`, `/adatkezelesi-tajekoztato`, `/impresszum` | Legal |
@@ -115,13 +116,22 @@ Prefer `localhost` over `127.0.0.1` for EmDash passkey / magic-link login.
 | `npm install` | Install dependencies |
 | `npm run dev` | Start the Astro + EmDash dev server |
 | `npm run build` | Build the production site into `./dist/` |
-| `npm run deploy` | Deploy to Cloudflare (`npm run build` first if `dist/` is stale) |
+| `npm run deploy` | Deploy **production** to Cloudflare (`npm run build` first if `dist/` is stale) |
+| `npm run deploy:preview` | Deploy an isolated Cloudflare **Preview** for the current git branch |
 | `npm run preview` | Preview the production build locally |
 | `npm run astro …` | Run Astro CLI helpers (`astro check`, etc.) |
 
 ### Deploy (GitHub → Cloudflare)
 
-Pushes to **`main`** run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): `npm ci`, `npm run build`, then `wrangler deploy`.
+**Production** — pushes to **`main`** run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): `npm ci`, `npm run build`, then `wrangler deploy`. That updates the live Worker on `bastyaalapitvany.hu`.
+
+**Branch / PR Previews** — open or update a pull request and [`.github/workflows/preview.yml`](.github/workflows/preview.yml) runs `wrangler preview` against isolated resources (`bastya-preview` D1, `bastya-media-preview` R2). It comments the Preview URL on the PR and deletes the Preview when the PR closes. Locally, after `npm run build`:
+
+```sh
+npm run deploy:preview
+```
+
+Do **not** run `npm run deploy` from a feature branch — that overwrites production.
 
 Add these [repository secrets](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions) on GitHub (**Settings → Secrets and variables → Actions**):
 
@@ -135,9 +145,10 @@ Create the token under [Cloudflare API tokens](https://dash.cloudflare.com/?to=/
 One-time Worker setup (not stored in the repo):
 
 - `npx wrangler secret put EMDASH_ENCRYPTION_KEY` — same value you use locally; required for encrypted plugin settings in production.
-- First deploy provisions D1 (`bastya`) and R2 (`bastya-media`) from `wrangler.jsonc` if they do not exist yet.
+- `npx wrangler preview base-config secret put EMDASH_ENCRYPTION_KEY` — same key for new Previews (Base config is copied into each Preview at creation).
+- Production D1 (`bastya`) and R2 (`bastya-media`) come from the top-level `wrangler.jsonc` bindings. Preview uses separate `bastya-preview` / `bastya-media-preview` resources so CMS data and media stay isolated.
 
-EmDash applies pending DB migrations on the first request after deploy (`auto` mode). For apply-before-traffic pipelines, see [EmDash core migrations](https://docs.emdashcms.com/deployment/core-migrations/).
+EmDash applies pending DB migrations on the first request after deploy (`auto` mode). For apply-before-traffic pipelines, see [EmDash core migrations](https://docs.emdashcms.com/deployment/core-migrations/). Preview CMS starts empty until you seed or edit content there.
 
 ### Notes
 

@@ -25,6 +25,9 @@ data.db
 data.db-*
 uploads/
 
+# Local CMS backups (may contain personal data)
+backups/
+
 # macOS-specific files
 .DS_Store
 

@@ -1,0 +1,138 @@
+{
+  "collections": [
+    {
+      "slug": "events",
+      "label": "Események",
+      "labelSingular": "Esemény",
+      "description": "Jövőbeli és lezajlott események",
+      "icon": "calendar-blank",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "hidden": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Cím",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "image",
+          "label": "Kép",
+          "type": "image",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "summary",
+          "label": "Rövid leírás",
+          "type": "text",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "body",
+          "label": "Leírás",
+          "type": "portableText",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "start_date",
+          "label": "Kezdés",
+          "type": "datetime",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "end_date",
+          "label": "Befejezés",
+          "type": "datetime",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "sections",
+          "label": "Blokkok",
+          "type": "blocks",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "allowedTypes": [
+              "youtube_gallery"
+            ],
+            "retiredTypes": [
+              "photo_gallery"
+            ],
+            "minItems": 0,
+            "maxItems": 20
+          }
+        },
+        {
+          "slug": "photo_gallery",
+          "label": "Fotógaléria",
+          "type": "json",
+          "required": false,
+          "unique": false,
+          "widget": "media-gallery:gallery",
+          "options": {
+            "maxItems": 100,
+            "minItems": 0,
+            "allowedMimeTypes": [
+              "image/jpeg",
+              "image/png",
+              "image/webp",
+              "image/avif",
+              "image/gif"
+            ],
+            "perItemFields": [
+              "caption"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "gallery_images",
+      "label": "Galéria képek",
+      "labelSingular": "Galéria kép",
+      "description": "A /galeria oldalon megjelenő képek. A sorrendet a Sorrend mező határozza meg (kisebb szám előrébb).",
+      "icon": "images",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "hidden": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Cím",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "image",
+          "label": "Kép",
+          "type": "image",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "sort_order",
+          "label": "Sorrend",
+          "type": "integer",
+          "required": true,
+          "unique": false
+        }
+      ]
+    }
+  ],
+  "version": "69bb43f85bcd147e"
+}

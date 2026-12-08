@@ -6,6 +6,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 import emdash from 'emdash/astro';
+import { mediaGalleryPlugin } from 'emdash-plugin-media-gallery';
 
 function bodyButtonPlugin() {
 	return {
@@ -35,7 +36,7 @@ export default defineConfig({
     emdash({
       database: d1({ binding: 'DB' }),
       storage: r2({ binding: 'MEDIA' }),
-      plugins: [bodyButtonPlugin()],
+      plugins: [bodyButtonPlugin(), mediaGalleryPlugin()],
     }),
   ],
 });

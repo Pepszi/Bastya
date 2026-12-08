@@ -11,7 +11,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "deploy": "wrangler deploy",
+    "deploy": "astro build && wrangler deploy",
+    "deploy:preview": "wrangler preview",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -24,6 +25,7 @@
     "@types/react-dom": "^19.3.0",
     "astro": "^7.4.13",
     "emdash": "^1.6.0",
+    "emdash-plugin-media-gallery": "^0.3.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "tailwindcss": "^4.3.3"

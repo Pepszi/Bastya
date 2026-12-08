@@ -18,6 +18,8 @@ const firstBodyText = Array.isArray(firstBodyBlock?.children)
 	? firstBodyBlock.children.map((span) => span.text ?? '').join('')
 	: '';
 const showSummary = Boolean(event?.summary) && event.summary !== firstBodyText;
+const photoGallery = event?.photoGallery;
+const hasPhotoGallery = Array.isArray(photoGallery) && photoGallery.length > 0;
 const sections = Array.isArray(event?.sections) ? event.sections : [];
 const blockComponents = defineBlockComponents({
 	photo_gallery: PhotoGallery,
@@ -75,9 +77,10 @@ const fallbackDescription = 'Ez az esemény nem található.';
 			}
 		</div>
 		{
-			sections.length > 0 && (
+			(hasPhotoGallery || sections.length > 0) && (
 				<div class="mx-auto mt-4 max-w-[90rem] px-6">
-					<Blocks value={sections} components={blockComponents} />
+					{hasPhotoGallery && <PhotoGallery images={photoGallery} />}
+					{sections.length > 0 && <Blocks value={sections} components={blockComponents} />}
 				</div>
 			)
 		}
