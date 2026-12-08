@@ -99,10 +99,10 @@
       ]
     },
     {
-      "slug": "gallery_images",
-      "label": "Galéria képek",
-      "labelSingular": "Galéria kép",
-      "description": "A /galeria oldalon megjelenő képek. A sorrendet a Sorrend mező határozza meg (kisebb szám előrébb).",
+      "slug": "gallery",
+      "label": "Galéria",
+      "labelSingular": "Galéria",
+      "description": "A /galeria oldal képei — egy bejegyzésben, átrendezhető multi-image mezővel.",
       "icon": "images",
       "supports": [
         "drafts",
@@ -118,21 +118,29 @@
           "unique": false
         },
         {
-          "slug": "image",
-          "label": "Kép",
-          "type": "image",
-          "required": true,
-          "unique": false
-        },
-        {
-          "slug": "sort_order",
-          "label": "Sorrend",
-          "type": "integer",
-          "required": true,
-          "unique": false
+          "slug": "images",
+          "label": "Képek",
+          "type": "json",
+          "required": false,
+          "unique": false,
+          "widget": "media-gallery:gallery",
+          "options": {
+            "maxItems": 100,
+            "minItems": 0,
+            "allowedMimeTypes": [
+              "image/jpeg",
+              "image/png",
+              "image/webp",
+              "image/avif",
+              "image/gif"
+            ],
+            "perItemFields": [
+              "caption"
+            ]
+          }
         }
       ]
     }
   ],
-  "version": "69bb43f85bcd147e"
+  "version": "31022e65d117b373"
 }

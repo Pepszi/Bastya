@@ -1,7 +1,6 @@
-/** Load published gallery images from EmDash for the /galeria page. */
+/** Load the site gallery from the single EmDash gallery entry. */
 
-import { getEmDashCollection } from 'emdash';
-import type { ImageValue } from 'emdash';
+import { getEmDashEntry } from 'emdash';
 
 export type GalleryImageModel = {
 	src: string;
@@ -10,51 +9,49 @@ export type GalleryImageModel = {
 	height?: number;
 };
 
-function resolveMediaSrc(image: ImageValue): string | undefined {
-	const record = image as ImageValue & {
-		src?: string;
-		url?: string;
-		meta?: { storageKey?: string | null };
-	};
-	if (typeof record.src === 'string' && record.src) return record.src;
-	if (typeof record.url === 'string' && record.url) return record.url;
-	const storageKey = record.meta?.storageKey;
-	if (typeof storageKey === 'string' && storageKey) {
-		return `/_emdash/api/media/file/${storageKey}`;
-	}
-	if (typeof image.id === 'string' && image.id) {
-		return `/_emdash/api/media/file/${encodeURIComponent(image.id)}`;
-	}
-	return undefined;
+const GALLERY_SLUG = 'galeria';
+
+function readMediaGalleryImages(images: unknown): GalleryImageModel[] {
+	if (!Array.isArray(images)) return [];
+
+	return images
+		.map((row, index) => {
+			if (!row || typeof row !== 'object') return null;
+			const record = row as Record<string, unknown>;
+			const mediaId = typeof record.mediaId === 'string' ? record.mediaId : null;
+			if (!mediaId) return null;
+
+			const storageKey = typeof record.storageKey === 'string' ? record.storageKey : null;
+			const src = storageKey
+				? `/_emdash/api/media/file/${storageKey}`
+				: `/_emdash/api/media/file/${encodeURIComponent(mediaId)}`;
+
+			const meta =
+				record.meta && typeof record.meta === 'object' && !Array.isArray(record.meta)
+					? (record.meta as Record<string, unknown>)
+					: {};
+			const caption = typeof meta.caption === 'string' ? meta.caption.trim() : '';
+			const sortOrder =
+				typeof record.sortOrder === 'number' ? record.sortOrder : Number.MAX_SAFE_INTEGER;
+
+			return {
+				src,
+				alt: caption || `Galéria kép ${index + 1}`,
+				width: typeof record.width === 'number' ? record.width : undefined,
+				height: typeof record.height === 'number' ? record.height : undefined,
+				sortOrder,
+			};
+		})
+		.filter((item): item is GalleryImageModel & { sortOrder: number } => item !== null)
+		.sort((a, b) => a.sortOrder - b.sortOrder)
+		.map(({ src, alt, width, height }) => ({ src, alt, width, height }));
 }
 
 export async function loadGalleryImages(): Promise<GalleryImageModel[]> {
-	const { entries, error } = await getEmDashCollection('gallery_images', {
-		orderBy: { sort_order: 'asc' },
-		limit: 100,
-	});
+	const { entry, error } = await getEmDashEntry('gallery', GALLERY_SLUG);
 	if (error) throw error;
+	if (!entry) return [];
 
-	return entries.flatMap((entry) => {
-		const data = entry.data as {
-			title?: unknown;
-			image?: unknown;
-		};
-		const image = data.image;
-		if (!image || typeof image !== 'object' || Array.isArray(image)) return [];
-
-		const imageValue = image as ImageValue;
-		const src = resolveMediaSrc(imageValue);
-		if (!src) return [];
-
-		const title = typeof data.title === 'string' ? data.title.trim() : '';
-		return [
-			{
-				src,
-				alt: imageValue.alt || title || 'Galéria kép',
-				width: imageValue.width,
-				height: imageValue.height,
-			},
-		];
-	});
+	const data = entry.data as { images?: unknown };
+	return readMediaGalleryImages(data.images);
 }

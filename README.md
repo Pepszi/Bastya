@@ -66,7 +66,7 @@ Content for events and the photo gallery is managed in EmDash CMS; the rest of t
 | `/esemenyek/jovobeli` | Upcoming events |
 | `/esemenyek/lezajlott` | Past events |
 | `/esemenyek/[slug]` | Event detail (CMS) |
-| `/galeria` | Photo gallery (CMS: `gallery_images`) |
+| `/galeria` | Photo gallery (CMS: `gallery` entry) |
 | `/kapcsolat` | Contact |
 | `/adomanyozas` | Donations |
 | `/afsz`, `/adatkezelesi-tajekoztato`, `/impresszum` | Legal |

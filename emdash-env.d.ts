@@ -45,13 +45,12 @@ export interface Event {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
-export interface GalleryImage {
+export interface Gallery {
   id: string;
   slug: string | null;
   status: string;
   title: string;
-  image: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  sort_order: number;
+  images?: unknown;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -63,6 +62,6 @@ export interface GalleryImage {
 declare module "emdash" {
   interface EmDashCollections {
     events: Event;
-    gallery_images: GalleryImage;
+    gallery: Gallery;
   }
 }
