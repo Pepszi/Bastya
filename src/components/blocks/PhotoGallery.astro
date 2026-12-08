@@ -47,12 +47,18 @@ function readPhotos(images: unknown): Photo[] {
 		}
 
 		if (!image || typeof image !== 'object' || Array.isArray(image)) return [];
-		const media = image as ImageValue;
+		const media = centeredCrop(image as ImageValue);
 		const src = mediaUrl(media);
 		if (!src) return [];
 
 		return [{ image: media, src, alt: media.alt || caption || 'Galéria kép', caption }];
 	});
+}
+
+/** Drop EmDash focal points so square thumbs crop from the center, not the top. */
+function centeredCrop(image: ImageValue): ImageValue {
+	const { focalX: _focalX, focalY: _focalY, ...rest } = image;
+	return rest;
 }
 
 function readGalleryItem(record: Record<string, unknown>, index: number): Photo[] {
@@ -68,7 +74,7 @@ function readGalleryItem(record: Record<string, unknown>, index: number): Photo[
 	const blurhash = typeof record.blurhash === 'string' ? record.blurhash : undefined;
 	const dominantColor = typeof record.dominantColor === 'string' ? record.dominantColor : undefined;
 
-	const image: ImageValue = {
+	const image = centeredCrop({
 		id: mediaId,
 		alt: caption || undefined,
 		width,
@@ -77,7 +83,7 @@ function readGalleryItem(record: Record<string, unknown>, index: number): Photo[
 		dominantColor,
 		meta: storageKey ? { storageKey } : undefined,
 		src: storageKey ? `/_emdash/api/media/file/${storageKey}` : `/_emdash/api/media/file/${encodeURIComponent(mediaId)}`,
-	};
+	});
 
 	const src = mediaUrl(image);
 	if (!src) return [];
@@ -130,7 +136,7 @@ function mediaUrl(image: ImageValue): string {
 										<img
 											src={photo.image}
 											alt=""
-											class="h-full w-full object-cover"
+											class="h-full w-full object-cover object-center"
 											loading="lazy"
 											decoding="async"
 										/>
@@ -138,7 +144,7 @@ function mediaUrl(image: ImageValue): string {
 										<Image
 											image={photo.image}
 											alt=""
-											class="h-full w-full object-cover"
+											class="h-full w-full object-cover object-center"
 											sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 50vw, 100vw"
 										/>
 									)}
